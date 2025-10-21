@@ -1,3 +1,4 @@
+import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 	Car car1 = new Car(1, "Toyota", "Corolla", 2020, "Red", 15000, "ABC123");
@@ -23,6 +24,21 @@ public class Main {
             } else {
             System.out.println("Машин " + brandCar +" не найдено.");
         }
+	System.out.println("Отбор по марке машины и количеству лет ее эксплуатации");
+        System.out.println("Введите марку машины: ");
+        brandCar = in.nextLine();
+        System.out.println("Введите количество лет: ");
+        int yearCar = in.nextInt();
+        Car[] carsByBrandYear = getCarByBrandAndYearOperational(allCars, brandCar, yearCar);
+        if (carsByBrandYear.length > 0) {
+            for (int i = 0; i < carsByBrandYear.length; i++) {
+                System.out.println(carsByBrandYear[i].getId() + ", " + carsByBrandYear[i].getBrand() + ", " +
+               carsByBrandYear[i].getModel() + ", " + carsByBrandYear[i].getYear() + ", " + carsByBrandYear[i].getColor() + ", " 
+                + carsByBrandYear[i].getPrice() + ", " + carsByBrandYear[i].getRegistrationNumber());
+                }
+            } else {
+            System.out.println("Машин " + brandCar + " старше "+ yearCar + " не найдено.");
+        }
     }
     public static Car[] getCarByBrand(Car[] cars, String brand) {
         int count = 0;
@@ -35,6 +51,29 @@ public class Main {
         int index = 0;
         for (int i = 0; i < cars.length; i++) {
             if (cars[i].getBrand().equals(brand)) {
+                result[index] = cars[i];
+                index++;
+            }
+        }
+        return result;
+    }
+    public static Car[] getCarByBrandAndYearOperational(Car[] cars, String brand, int years) {
+        int count = 0;
+        int currentYear = 2025;
+
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = currentYear - cars[i].getYear();
+            if (cars[i].getBrand().equals(brand) && carAge > years) {
+                count++;
+            }
+        }
+
+        Car[] result = new Car[count];
+        int index = 0;
+
+        for (int i = 0; i < cars.length; i++) {
+            int carAge = currentYear - cars[i].getYear();
+            if (cars[i].getBrand().equals(brand) && carAge > years) {
                 result[index] = cars[i];
                 index++;
             }
