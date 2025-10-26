@@ -15,4 +15,19 @@ public class PersonalComputer extends Device {
         return "PersonalComputer";
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        PersonalComputer that = (PersonalComputer) obj;
+        return id == that.id &&
+               price == that.price &&
+               Objects.equals(ip, that.ip);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, price, ip);
+    }
+
 }
