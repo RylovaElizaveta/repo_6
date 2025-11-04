@@ -29,4 +29,11 @@ public class Cache<T> {
             return elements.get(0);
         }
     }
+    public T getLast() {
+        if (elements.isEmpty()) {
+            return null;
+        } else {
+            return elements.get(elements.size() - 1);
+        }
+    }
 }
