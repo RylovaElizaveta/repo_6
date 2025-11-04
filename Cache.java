@@ -36,4 +36,12 @@ public class Cache<T> {
             return elements.get(elements.size() - 1);
         }
     }
+
+    public T getItemByIndex(int i) {
+        if (i >= 0 && i < elements.size()) {
+            return elements.get(i);
+        } else {
+            return null;
+        }
+    }
 }
