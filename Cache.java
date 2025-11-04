@@ -6,4 +6,11 @@ public class Cache<T> {
         this.maxSize = n;
         this.elements = new ArrayList<>();
     }
+
+    public void add(T item) {
+        if (elements.size() >= maxSize) {
+            elements.remove(0);
+        }
+        elements.add(item);
+    }
 }
