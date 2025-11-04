@@ -13,4 +13,8 @@ public class Cache<T> {
         }
         elements.add(item);
     }
+
+    public boolean remove(T item) {
+        return elements.remove(item);
+    }
 }
