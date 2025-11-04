@@ -21,4 +21,12 @@ public class Cache<T> {
     public boolean exists(T item) {
         return elements.contains(item);
     }
+
+    public T getFirst() {
+        if (elements.isEmpty()) {
+            return null;
+        } else {
+            return elements.get(0);
+        }
+    }
 }
